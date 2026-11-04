@@ -1,0 +1,26 @@
+name: Deploy frontend
+'on':
+  push:
+    branches:
+      - main
+concurrency: deploy-frontend
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: '${{ secrets.EC2_HOST }}'
+          username: '${{ secrets.EC2_USER }}'
+          key: '${{ secrets.EC2_SSH_KEY }}'
+          script_stop: true
+          script: |
+            cd ~/ecommerce/ecommerce-frontend
+            git fetch origin main
+            git reset --hard origin/main
+            npm ci
+            npm run build
+            sudo rm -rf /var/www/shoplite/*
+            sudo cp -r dist/* /var/www/shoplite/
+            curl -fsS localhost > /dev/null

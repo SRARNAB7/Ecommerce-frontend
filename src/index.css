@@ -1,16 +1,16 @@
 :root {
-  --bg: #f6f7fb; --card: #ffffff; --text: #1d2433; --muted: #6b7385;
-  --accent: #4f46e5; --accent-soft: #eef0ff; --ok: #15803d; --bad: #b91c1c; --border: #e3e6ef;
+  --bg: #fff7ed; --card: #ffffff; --text: #1d2433; --muted: #6b7280;
+  --accent: #f97316; --accent-soft: #fff3e8; --ok: #16a34a; --bad: #dc2626; --border: #fed7aa;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
-.topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1; }
-.brand { font-weight: 700; font-size: 20px; }
-.cart { background: var(--accent); color: #fff; padding: 6px 14px; border-radius: 999px; font-weight: 600; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: linear-gradient(180deg, #fffaf5 0%, #fff7ed 100%); color: var(--text); }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: rgba(255,255,255,0.9); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1; backdrop-filter: blur(6px); }
+.brand { font-weight: 700; font-size: 20px; color: var(--accent); }
+.cart { background: var(--accent); color: #fff; padding: 6px 14px; border-radius: 999px; font-weight: 600; box-shadow: 0 8px 18px rgba(249, 115, 22, 0.25); }
 main { max-width: 1100px; margin: 0 auto; padding: 0 16px 40px; }
-.hero { margin: 28px 0; padding: 28px; border-radius: 16px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; }
+.hero { margin: 28px 0; padding: 28px; border-radius: 16px; background: linear-gradient(135deg, #f97316, #fb923c); color: #fff; box-shadow: 0 18px 35px rgba(249, 115, 22, 0.22); }
 .hero h1 { margin: 0 0 6px; font-size: 26px; }
-.hero p { margin: 0; opacity: .85; }
+.hero p { margin: 0; opacity: .9; }
 h2 { font-size: 20px; margin: 28px 0 14px; }
 .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .filters { display: flex; flex-wrap: wrap; gap: 6px; }
