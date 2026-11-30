@@ -16,6 +16,6 @@ const proxy = {
 
 export default defineConfig({
   plugins: [react()],
-  server: { port: 3000, proxy },
-  preview: { port: 3000, proxy },
+  server: { port: 3001, proxy },
+  preview: { port: 3001, proxy },
 });
