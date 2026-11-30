@@ -1,1 +1,22 @@
-# Ecommerce-frontend
+# shoplite-frontend
+
+React app (built with Vite) for the ShopLite shop: product grid with category filters, recent orders, and a health dot for each backend service.
+
+## Structure
+
+- `src/App.jsx`: loads products, orders and users, and lays out the page.
+- `src/components/`: `ProductGrid`, `OrdersTable`, `ServiceStatus`.
+- `src/api.js`: every call goes to `/api/<service>`.
+- `vite.config.js`: in development, forwards `/api/users`, `/api/orders`, `/api/products` to ports 5001, 5002, 5003.
+
+## Run locally (Node 18 or newer)
+
+1. Start the three backend services (see `shoplite-backend/README.md`).
+2. Install Node.js 18 or newer if it is not already installed. On Windows, run `winget install OpenJS.NodeJS.LTS` in PowerShell, or install the LTS release from https://nodejs.org/.
+3. Close and reopen PowerShell, then verify the installation with `node -v` and `npm.cmd -v`. If either command is not recognized, make sure Node.js is installed and added to `PATH`, then open a new terminal. Using `npm.cmd` in PowerShell avoids the `npm.ps1` execution-policy error.
+4. From the project folder, install dependencies with `npm.cmd install`.
+5. Run `npm.cmd run dev` and open http://localhost:3000
+
+Use `npm.cmd run build` to create the production build on Windows. Alternatively, run `npm install`, `npm run dev`, and `npm run build` from Command Prompt.
+
+`npm run build` creates the static site in `dist/`. That folder is what you will host later.
